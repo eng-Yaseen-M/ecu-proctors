@@ -79,7 +79,7 @@ function Schedule({ user, onExit }) {
         <div className="person-card"><h2>{picked}</h2></div>
         {Object.keys(count(shifts, (s) => s.day)).map((day) => (
           <div className="day-block" key={day}>
-            <h3 className="day-header">{day}</h3>
+            <h3 className="day-header">{pretty(day)}</h3>
             {shifts.filter((s) => s.day === day).map((s, i) => (
               <div className={`shift-card ${times[s.day + s.time] > 1 ? 'has-conflict' : ''}`} key={i}>
                 <div className="shift-top">
@@ -105,6 +105,14 @@ function dateOf(tab) {
   if (!m) m = t.match(/(\d{1,2})(12)(?!\d)/) || t.match(/(\d{1,2})([1-9])(?!\d)/)
   if (!m) return null
   return new Date(+m[2] >= 9 ? START_YEAR : START_YEAR + 1, m[2] - 1, +m[1])
+}
+
+function pretty(tab) {
+  const d = dateOf(tab)
+  if (!d) return tab
+  const weekday = d.toLocaleDateString('ar-EG', { weekday: 'long' })
+  const period = /تاني|ثاني/.test(tab) ? ' - الفترة التانية' : /اول|أول/.test(tab) ? ' - الفترة الأولى' : ''
+  return `${weekday} ${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}${period}`
 }
 
 const Bar = ({ label, value, max, done, note }) => (
